@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtidy"
+description = "Check, clean, shift and convert SRT and WebVTT subtitles"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dynamic = ["version"]
+
+[project.scripts]
+subtidy = "subtidy.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "subtidy.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
